@@ -1,0 +1,82 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 240px;
+  background: #0a2463;
+  color: #e5e9f5;
+  padding: 20px 14px;
+  box-sizing: border-box;
+}
+
+.brand {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  padding: 6px 10px 20px;
+}
+
+.modules-section {
+  flex: 1;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(229, 233, 245, 0.55);
+  padding: 0 10px 8px;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: rgba(229, 233, 245, 0.85);
+  text-decoration: none;
+  font-size: 14px;
+  border: 1px solid transparent;
+  transition: background var(--transition-fast, 0.15s ease), border-color var(--transition-fast, 0.15s ease);
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.nav-item.active {
+  background: rgba(255, 122, 0, 0.12);
+  border-color: var(--primary, #ff7a00);
+  color: #ffffff;
+}
+
+.config-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid rgba(229, 233, 245, 0.25);
+  color: rgba(229, 233, 245, 0.85);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.config-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}

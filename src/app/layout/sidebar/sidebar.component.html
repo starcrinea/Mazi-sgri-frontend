@@ -1,0 +1,25 @@
+<aside class="sidebar">
+  <div class="brand">MAZI CAPITAL</div>
+
+  <div class="modules-section">
+    <div class="section-label">Módulos</div>
+
+    <nav class="nav-list">
+      <a
+        *ngFor="let m of modules"
+        class="nav-item"
+        [routerLink]="m.route"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: false }"
+      >
+        <fd-icon [glyph]="m.icon"></fd-icon>
+        <span>{{ m.title }}</span>
+      </a>
+    </nav>
+  </div>
+
+  <button class="config-item" type="button" (click)="irAConfiguracion()">
+    <fd-icon glyph="action-settings"></fd-icon>
+    <span>Configuración</span>
+  </button>
+</aside>
