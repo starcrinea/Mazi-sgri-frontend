@@ -20,19 +20,19 @@ export class ModuleService {
   // reales registradas en app.routes.ts.
   private mainModules: AppModule[] = [
     {
-      title: 'Contactos',
-      subtitle: 'Módulo de contactos',
-      icon: 'contacts',
-      route: '/contactos',
-      roles: ['ejecutivo_inversion', 'supervisor_inversion'],
-    },
-    {
       title: 'KYC',
       subtitle: 'Módulo de KYC',
       icon: 'validate',
       route: '/kyc',
       roles: ['ejecutivo_inversion', 'supervisor_inversion'],
       proximamente: true,
+    },
+    {
+      title: 'Contactos',
+      subtitle: 'Módulo de contactos',
+      icon: 'contacts',
+      route: '/contactos',
+      roles: ['ejecutivo_inversion', 'supervisor_inversion'],
     },
     {
       title: 'Comisiones',
