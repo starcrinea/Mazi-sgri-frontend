@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
+import { NavigationEnd, Router } from '@angular/router';
 
 import { filter } from 'rxjs/operators';
 
@@ -28,9 +28,6 @@ export class TopbarComponent implements OnInit {
   @Input() isMenuOpen = false;
   @Output() menuToggle = new EventEmitter<void>();
 
-  seccion = 'Plataforma Comercial';
-  pagina = '';
-
   showAddButton = false;
 
   userName = 'Usuario';
@@ -42,7 +39,6 @@ export class TopbarComponent implements OnInit {
 
   constructor(
     private router: Router,
-    private route: ActivatedRoute,
     private auth: AuthService,
     private session: SessionService,
     private dialogService: DialogService,
@@ -50,11 +46,7 @@ export class TopbarComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.actualizarBreadcrumb();
-
     this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe((event: any) => {
-      this.actualizarBreadcrumb();
-
       this.showAddButton = event.url.includes('/contactos') && !event.url.includes('/contactos/');
     });
 
@@ -91,16 +83,6 @@ export class TopbarComponent implements OnInit {
         this.cdr.markForCheck();
       });
     });
-  }
-
-  private actualizarBreadcrumb() {
-    let current = this.route.root;
-
-    while (current.firstChild) {
-      current = current.firstChild;
-    }
-
-    this.pagina = current.snapshot.data['title'] || '';
   }
 
   abrirNuevoContacto() {

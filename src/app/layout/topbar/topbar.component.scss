@@ -31,19 +31,6 @@
   flex: 0 0 auto;
 }
 
-.breadcrumb {
-  font-size: 14px;
-  color: var(--gray-500, #6b7280);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.breadcrumb .pagina {
-  color: var(--gray-600, #4b5563);
-  font-weight: 600;
-}
-
 .actions {
   display: flex;
   align-items: center;
@@ -144,23 +131,18 @@
   color: var(--primary, #ff7a00);
 }
 
-// Mobile: el breadcrumb se oculta para evitar overflow horizontal
-// (☰ + marca + acciones ya ocupan el ancho disponible en pantallas angostas).
-// También se oculta el nombre/rol del usuario en el chip de la topbar — se
+// Mobile: se oculta el nombre/rol del usuario en el chip de la topbar — se
 // mantiene únicamente el avatar. Esto es solo presentación (CSS): el dato
 // (userName/userRole) sigue viniendo del token igual que en desktop, nada
-// del modelo ni de la autenticación se modifica.
+// del modelo ni de la autenticación se modifica. El breadcrumb ya no vive
+// acá (ver ShellComponent), así que no hace falta ocultarlo en la topbar.
 //
-// Este bloque va al FINAL del archivo (después de .breadcrumb, .user-chip y
+// Este bloque va al FINAL del archivo (después de .user-chip y
 // .user-chip-text) a propósito: con especificidad igual, la regla que
 // aparece más abajo en el archivo gana la cascada. Si el media query queda
 // antes de esas reglas base, el navegador aplica la regla base (display:flex)
 // por venir después, y el ocultamiento en móvil no llega a verse.
 @media (max-width: 480px) {
-  .breadcrumb {
-    display: none;
-  }
-
   .user-chip-text {
     display: none;
   }
