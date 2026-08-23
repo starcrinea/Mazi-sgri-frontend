@@ -43,3 +43,28 @@ h3 {
   transform: translateY(-4px);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
 }
+
+/* VARIANTE COMPACTA (selector de módulos de la topbar) */
+.module-card--compact fd-card {
+  height: 88px;
+  border-radius: 8px;
+}
+
+.module-card--compact fd-card-content {
+  gap: 6px;
+}
+
+.module-card--compact h3 {
+  font-size: 12px;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.module-card--compact .icon fd-icon {
+  font-size: 20px;
+  padding: 0;
+}
+
+.module-card--compact:hover fd-card {
+  transform: translateY(-2px);
+}

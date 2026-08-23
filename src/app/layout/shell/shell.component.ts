@@ -11,4 +11,18 @@ import { TopbarComponent } from '../topbar/topbar.component';
   templateUrl: './shell.component.html',
   styleUrls: ['./shell.component.scss'],
 })
-export class ShellComponent {}
+export class ShellComponent {
+  // 🔑 Única fuente de verdad para el estado del drawer de navegación.
+  // TopbarComponent lo abre/cierra con el botón ☰ (menuToggle) y
+  // SidebarComponent lo refleja (isOpen) y lo cierra a sí mismo cuando
+  // corresponde (closed): overlay, botón ✕, Escape o selección de módulo.
+  isMenuOpen = false;
+
+  toggleMenu(): void {
+    this.isMenuOpen = !this.isMenuOpen;
+  }
+
+  closeMenu(): void {
+    this.isMenuOpen = false;
+  }
+}

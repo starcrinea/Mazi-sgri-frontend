@@ -1,5 +1,6 @@
 @use 'styles/brand';
 @use 'styles/components';
+@use 'styles/popover-arrow';
 
 // Reset mínimo: ni fundamental-styles.css ni el tema SAP Horizon (css_variables.css,
 // inyectado en runtime por @fundamental-ngx/core/theming) definen reglas para

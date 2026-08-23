@@ -1,8 +1,8 @@
 <div class="shell">
-  <app-sidebar></app-sidebar>
+  <app-sidebar [isOpen]="isMenuOpen" (closed)="closeMenu()"></app-sidebar>
 
   <div class="shell-main">
-    <app-topbar></app-topbar>
+    <app-topbar [isMenuOpen]="isMenuOpen" (menuToggle)="toggleMenu()"></app-topbar>
 
     <div class="shell-content">
       <router-outlet></router-outlet>

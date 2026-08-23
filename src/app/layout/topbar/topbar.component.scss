@@ -2,15 +2,41 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 56px;
+  height: var(--topbar-height, 56px);
   padding: 0 20px;
   border-bottom: 1px solid var(--gray-200, #e5e7eb);
   background: #ffffff;
+  // Debe permanecer visible por encima del drawer (1050) y su overlay (1040).
+  position: relative;
+  z-index: 1060;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.menu-toggle {
+  flex: 0 0 auto;
+}
+
+.brand {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: #0a2463;
+  white-space: nowrap;
+  flex: 0 0 auto;
 }
 
 .breadcrumb {
   font-size: 14px;
   color: var(--gray-500, #6b7280);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .breadcrumb .pagina {
@@ -116,4 +142,30 @@
 
 .user-item:hover {
   color: var(--primary, #ff7a00);
+}
+
+// Mobile: el breadcrumb se oculta para evitar overflow horizontal
+// (☰ + marca + acciones ya ocupan el ancho disponible en pantallas angostas).
+// También se oculta el nombre/rol del usuario en el chip de la topbar — se
+// mantiene únicamente el avatar. Esto es solo presentación (CSS): el dato
+// (userName/userRole) sigue viniendo del token igual que en desktop, nada
+// del modelo ni de la autenticación se modifica.
+//
+// Este bloque va al FINAL del archivo (después de .breadcrumb, .user-chip y
+// .user-chip-text) a propósito: con especificidad igual, la regla que
+// aparece más abajo en el archivo gana la cascada. Si el media query queda
+// antes de esas reglas base, el navegador aplica la regla base (display:flex)
+// por venir después, y el ocultamiento en móvil no llega a verse.
+@media (max-width: 480px) {
+  .breadcrumb {
+    display: none;
+  }
+
+  .user-chip-text {
+    display: none;
+  }
+
+  .user-chip {
+    padding: 4px;
+  }
 }

@@ -1,8 +1,26 @@
 <div class="topbar">
-  <div class="breadcrumb">
-    <span class="seccion">{{ seccion }}</span>
-    <span class="sep" *ngIf="pagina"> / </span>
-    <span class="pagina" *ngIf="pagina">{{ pagina }}</span>
+  <div class="topbar-left">
+    <!-- ☰ TOGGLE DEL DRAWER DE NAVEGACIÓN -->
+    <button
+      type="button"
+      fd-button
+      fdType="transparent"
+      class="icon-btn menu-toggle"
+      [attr.aria-expanded]="isMenuOpen"
+      aria-controls="mazi-nav-drawer"
+      [attr.aria-label]="isMenuOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'"
+      (click)="menuToggle.emit()"
+    >
+      <fd-icon glyph="menu2"></fd-icon>
+    </button>
+
+    <div class="brand">MAZI CAPITAL</div>
+
+    <div class="breadcrumb">
+      <span class="seccion">{{ seccion }}</span>
+      <span class="sep" *ngIf="pagina"> / </span>
+      <span class="pagina" *ngIf="pagina">{{ pagina }}</span>
+    </div>
   </div>
 
   <div class="actions">
@@ -32,7 +50,7 @@
     </fd-popover>
 
     <!-- 👤 USUARIO -->
-    <fd-popover placement="bottom-end">
+    <fd-popover placement="bottom-end" [noArrow]="false">
       <fd-popover-control>
         <button class="user-chip" type="button">
           <fd-avatar

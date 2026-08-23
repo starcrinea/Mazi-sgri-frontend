@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 
@@ -22,6 +22,12 @@ import { ContactoModalComponent } from '../../features/contactos/components/cont
   styleUrls: ['./topbar.component.scss'],
 })
 export class TopbarComponent implements OnInit {
+  // 🍔 Estado del drawer de navegación: NO es dueño del estado (única fuente
+  // de verdad = ShellComponent.isMenuOpen), solo lo refleja para pintar el
+  // botón ☰ (aria-expanded) y pide abrirlo/cerrarlo emitiendo menuToggle.
+  @Input() isMenuOpen = false;
+  @Output() menuToggle = new EventEmitter<void>();
+
   seccion = 'Plataforma Comercial';
   pagina = '';
 

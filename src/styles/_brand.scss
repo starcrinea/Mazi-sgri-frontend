@@ -17,4 +17,9 @@
 
   --transition-fast: 0.15s ease;
   --transition-normal: 0.25s ease;
+
+  // Altura de la topbar: fuente única de verdad, usada también por el
+  // drawer de navegación (sidebar) y su overlay para posicionarse justo
+  // debajo de la barra superior, que permanece siempre visible.
+  --topbar-height: 56px;
 }

@@ -18,6 +18,8 @@ export class ModuleCardComponent {
   @Input() description!: string;
   @Input() icon!: string;
   @Input() route!: string;
+  /** Variante compacta: usada por el selector de módulos de la topbar (grid pequeña). */
+  @Input() compact = false;
 
   constructor(private router: Router) {}
 
