@@ -1,56 +1,63 @@
 /**
- * Tipado mínimo del contacto tal como lo devuelve el backend
- * (auditoría #9 - MEDIO: reemplaza el `any` que usaban los componentes).
+ * Tipado del contacto tal como lo devuelve el backend.
+ *
+ * Corregido en la Fase 3.8: el shape anterior (`demografia`/`ubicacion`)
+ * NO coincidía con lo que realmente devuelve `GET /api/contactos`
+ * (`contacto.repository.ts::toDomain()`, Backend, sin cambios en esta
+ * fase) — el Backend siempre devolvió un objeto PLANO (`nombres`,
+ * `apellidos`, `numeroDocumento`, `correo`, `celular` directamente en
+ * la raíz, no anidados). Ese mismatch es la causa exacta de que la
+ * tabla de Contactos mostrara filas con DNI/Nombres/Apellidos/Correo/
+ * Teléfono vacíos (ver informe Fase 3.8): los bindings del template
+ * leían `c.demografia?.dni`, que siempre era `undefined` porque esa
+ * propiedad nunca existió en la respuesta real.
+ *
+ * Esta interface ahora refleja el shape REAL devuelto por el Backend
+ * (confirmado leyendo `toDomain()` línea por línea, no asumido).
  *
  * Deliberadamente no exhaustivo: los bloques que todavía pertenecen a
- * módulos futuros (financiera, actividad, patrimonial) se mantienen como
- * `unknown | null` en vez de definir su forma exacta, que aún no existe
- * (Etapa 8: no implementar esos módulos todavía).
+ * módulos futuros (financiera, actividad, patrimonial, productos,
+ * notas) no forman parte del contrato actual de creación/listado y no
+ * se incluyen aquí — el Backend tampoco los devuelve todavía.
  */
 export interface Contacto {
   id: string;
   pid: number;
 
-  demografia: {
-    tipoDocumento: string;
-    dni: string;
-    nombres: string;
-    apellidos: string;
-    fechaNacimiento: string;
-    sexo: string;
-    estadoCivil: string;
-    nacionalidad: string;
-    paisResidencia: string;
-    esPep?: boolean;
-  };
+  tipoContacto: 'NATURAL' | 'JURIDICA';
+  tipoDocumento: string;
+  numeroDocumento: string;
 
-  estado: string;
+  nombres: string | null;
+  apellidos: string | null;
+  razonSocial: string | null;
 
-  ubicacion: {
-    celular: string;
-    correo: string;
-    telefonoFijo: string;
-    direcciones: unknown[];
-  };
+  fechaNacimiento: string | null;
+  sexo: string | null;
+  estadoCivil: string | null;
+  nacionalidad: string | null;
+  paisResidencia: string | null;
+  esPep: boolean;
 
-  financiera: unknown | null;
-  actividad: unknown | null;
-  patrimonial: unknown | null;
+  estadoContacto: string;
+
+  celular: string | null;
+  correo: string | null;
+  telefonoFijo: string | null;
+
+  responsableId: string;
 
   creado: {
-    fecha: string;
+    fecha: string | null;
     nombre: string;
     correo: string;
     id: string;
   };
 
   actualizado: {
-    fecha: string;
+    fecha: string | null;
     nombre: string;
     correo: string;
     id: string;
   } | null;
-
-  productos: unknown[];
-  notas: unknown[];
 }

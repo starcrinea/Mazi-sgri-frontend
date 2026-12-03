@@ -69,27 +69,27 @@
           <tr fd-table-row *ngFor="let c of contactosPaginados">
             <!-- DNI -->
             <td fd-table-cell>
-              {{ c.demografia?.dni }}
+              {{ c.numeroDocumento }}
             </td>
 
-            <!-- NOMBRES -->
+            <!-- NOMBRES (persona natural: nombres; empresa: razón social) -->
             <td fd-table-cell>
-              {{ c.demografia?.nombres }}
+              {{ c.tipoContacto === 'JURIDICA' ? c.razonSocial : c.nombres }}
             </td>
 
-            <!-- APELLIDOS -->
+            <!-- APELLIDOS (solo aplica a persona natural) -->
             <td fd-table-cell>
-              {{ c.demografia?.apellidos }}
+              {{ c.apellidos }}
             </td>
 
             <!-- CORREO -->
             <td fd-table-cell>
-              {{ c.ubicacion?.correo }}
+              {{ c.correo }}
             </td>
 
             <!-- CELULAR -->
             <td fd-table-cell>
-              {{ c.ubicacion?.celular }}
+              {{ c.celular }}
             </td>
 
             <!-- FECHA -->

@@ -2,10 +2,10 @@ export const environment = {
   production: true,
 
   api: {
-    // ⚠️ Actualizar con la URL real de la Function App de Mazi SGRI cuando
+    // ⚠️ Actualizar con la URL real de la Function App de Mazi Flow cuando
     // se despliegue (ver docs/DEVELOPMENT.md). Se conserva el valor del
     // proyecto original solo como referencia de formato.
-    baseUrl: 'https://fns-maziapp-backend-qa-hbe6eya5arfna9ey.centralus-01.azurewebsites.net/api',
+    baseUrl: 'https://fns-mazi-sgri-qa-dubsfxfrfddab6dn.centralus-01.azurewebsites.net/api',
   },
 
   azure: {

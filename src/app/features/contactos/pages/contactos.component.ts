@@ -124,12 +124,18 @@ export class ContactosComponent implements OnInit {
   }
 
   // 🔍 filtros
+  // 🔧 Fase 3.8: corregido para leer las propiedades PLANAS reales del
+  // Backend (`numeroDocumento`, `nombres`, `apellidos`) en vez de las
+  // anidadas `demografia.*` que nunca existieron en la respuesta real
+  // de `GET /api/contactos` (ver informe Fase 3.8) — con el shape
+  // anterior, estos filtros silenciosamente no filtraban nada porque
+  // `c.demografia` siempre era `undefined`.
   aplicarFiltros() {
     let filtrados = [...this.contactos];
 
     if (this.filtroDni) {
       filtrados = filtrados.filter((c) =>
-        (c.demografia?.dni || '')
+        (c.numeroDocumento || '')
 
           .toString()
 
@@ -141,7 +147,7 @@ export class ContactosComponent implements OnInit {
 
     if (this.filtroNombres) {
       filtrados = filtrados.filter((c) =>
-        (c.demografia?.nombres || '')
+        (c.nombres || '')
 
           .toLowerCase()
 
@@ -151,7 +157,7 @@ export class ContactosComponent implements OnInit {
 
     if (this.filtroApellidos) {
       filtrados = filtrados.filter((c) =>
-        (c.demografia?.apellidos || '')
+        (c.apellidos || '')
 
           .toLowerCase()
 

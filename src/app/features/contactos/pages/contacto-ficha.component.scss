@@ -51,3 +51,23 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* MENSAJES DE GUARDADO — Fase 3.15 / 7A */
+.footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.save-message {
+  font-size: 0.875rem;
+}
+
+.save-message--exito,
+.save-message--success {
+  color: var(--sapPositiveColor, #2b7d2b);
+}
+
+.save-message--error {
+  color: var(--sapNegativeColor, #b00);
+}
