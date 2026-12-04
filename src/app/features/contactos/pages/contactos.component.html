@@ -4,126 +4,138 @@
 
   <!-- CONTENT -->
   <fd-dynamic-page-content>
-    <fd-busy-indicator [loading]="loading">
-      <table fd-table class="is-cozy full-width-table">
-        <!-- HEADER -->
-        <thead fd-table-header>
-          <tr fd-table-row>
-            <!-- DNI -->
-            <th fd-table-cell>
-              DNI
+    <div class="contactos-card">
+      <fd-busy-indicator [loading]="loading" [block]="true">
+        <table fd-table class="is-cozy full-width-table contactos-table">
+          <!-- HEADER -->
+          <thead fd-table-header>
+            <tr fd-table-row>
+              <!-- DNI -->
+              <th fd-table-cell class="col-filtro">
+                <span class="th-label">DNI</span>
 
-              <fd-input-group glyph="filter" placement="before" fdCompact>
-                <input
-                  fd-input-group-input
-                  type="text"
-                  [(ngModel)]="filtroDni"
-                  (input)="aplicarFiltros()"
-                />
-              </fd-input-group>
-            </th>
+                <fd-input-group glyph="filter" placement="before" fdCompact>
+                  <input
+                    fd-input-group-input
+                    type="text"
+                    placeholder="Filtrar"
+                    [(ngModel)]="filtroDni"
+                    (input)="aplicarFiltros()"
+                  />
+                </fd-input-group>
+              </th>
 
-            <!-- NOMBRES -->
-            <th fd-table-cell>
-              Nombres
+              <!-- NOMBRES -->
+              <th fd-table-cell class="col-filtro">
+                <span class="th-label">Nombres</span>
 
-              <fd-input-group glyph="filter" placement="before" fdCompact>
-                <input
-                  fd-input-group-input
-                  type="text"
-                  [(ngModel)]="filtroNombres"
-                  (input)="aplicarFiltros()"
-                />
-              </fd-input-group>
-            </th>
+                <fd-input-group glyph="filter" placement="before" fdCompact>
+                  <input
+                    fd-input-group-input
+                    type="text"
+                    placeholder="Filtrar"
+                    [(ngModel)]="filtroNombres"
+                    (input)="aplicarFiltros()"
+                  />
+                </fd-input-group>
+              </th>
 
-            <!-- APELLIDOS -->
-            <th fd-table-cell>
-              Apellidos
+              <!-- APELLIDOS -->
+              <th fd-table-cell class="col-filtro">
+                <span class="th-label">Apellidos</span>
 
-              <fd-input-group glyph="filter" placement="before" fdCompact>
-                <input
-                  fd-input-group-input
-                  type="text"
-                  [(ngModel)]="filtroApellidos"
-                  (input)="aplicarFiltros()"
-                />
-              </fd-input-group>
-            </th>
+                <fd-input-group glyph="filter" placement="before" fdCompact>
+                  <input
+                    fd-input-group-input
+                    type="text"
+                    placeholder="Filtrar"
+                    [(ngModel)]="filtroApellidos"
+                    (input)="aplicarFiltros()"
+                  />
+                </fd-input-group>
+              </th>
 
-            <!-- CORREO -->
-            <th fd-table-cell>Correo</th>
+              <th fd-table-cell><span class="th-label">Correo</span></th>
+              <th fd-table-cell><span class="th-label">Teléfono</span></th>
+              <th fd-table-cell><span class="th-label">Registrado</span></th>
+              <th fd-table-cell class="col-accion"></th>
+            </tr>
+          </thead>
 
-            <!-- TELEFONO -->
-            <th fd-table-cell>Teléfono</th>
-
-            <!-- REGISTRO -->
-            <th fd-table-cell>Registrado</th>
-
-            <th fd-table-cell></th>
-          </tr>
-        </thead>
-
-        <!-- BODY -->
-        <tbody fd-table-body>
-          <tr fd-table-row *ngFor="let c of contactosPaginados">
-            <!-- DNI -->
-            <td fd-table-cell>
-              {{ c.numeroDocumento }}
-            </td>
-
-            <!-- NOMBRES (persona natural: nombres; empresa: razón social) -->
-            <td fd-table-cell>
-              {{ c.tipoContacto === 'JURIDICA' ? c.razonSocial : c.nombres }}
-            </td>
-
-            <!-- APELLIDOS (solo aplica a persona natural) -->
-            <td fd-table-cell>
-              {{ c.apellidos }}
-            </td>
-
-            <!-- CORREO -->
-            <td fd-table-cell>
-              {{ c.correo }}
-            </td>
-
-            <!-- CELULAR -->
-            <td fd-table-cell>
-              {{ c.celular }}
-            </td>
-
-            <!-- FECHA -->
-            <td fd-table-cell class="info">
-              {{ c.creado?.nombre }}: {{ c.creado?.fecha | date: 'dd/MM/yy, HH:mm' }}
-            </td>
-
-            <!-- ACCIONES -->
-            <td
-              fd-table-cell
-              class="fd-table__cell--activable fd-table__cell--fit-content fd-table__cell--no-padding"
+          <!-- BODY -->
+          <tbody fd-table-body>
+            <tr
+              fd-table-row
+              class="fila-contacto"
+              *ngFor="let c of contactosPaginados"
+              tabindex="0"
+              (click)="verFicha(c)"
+              (keydown.enter)="verFicha(c)"
+              [attr.aria-label]="'Abrir ficha de ' + nombreVisible(c)"
             >
-              <i fd-table-icon glyph="slim-arrow-right" title="Navigate" (click)="verFicha(c)"> </i>
-            </td>
-          </tr>
-        </tbody>
+              <!-- DNI / RUC -->
+              <td fd-table-cell class="doc">{{ c.numeroDocumento }}</td>
 
-        <!-- FOOTER -->
-        <tfoot fd-table-footer>
-          <tr fd-table-row>
-            <td fd-table-cell colspan="100">
-              <fd-pagination
-                *ngIf="totalItems > 0"
-                ariaLabel="Paginación"
-                [totalItems]="totalItems"
-                [itemsPerPage]="pageSize"
-                [currentPage]="page"
-                (currentPageChange)="onPageChange($event)"
+              <!-- NOMBRES (persona natural: nombres; empresa: razón social) -->
+              <td fd-table-cell class="nombre">
+                {{ c.tipoContacto === 'JURIDICA' ? c.razonSocial : c.nombres }}
+              </td>
+
+              <!-- APELLIDOS (solo aplica a persona natural) -->
+              <td fd-table-cell>{{ c.apellidos }}</td>
+
+              <!-- CORREO -->
+              <td fd-table-cell class="secundario">
+                <span *ngIf="c.correo; else sinDato">{{ c.correo }}</span>
+              </td>
+
+              <!-- CELULAR -->
+              <td fd-table-cell>
+                <span *ngIf="c.celular; else sinDato">{{ c.celular }}</span>
+              </td>
+
+              <!-- REGISTRO -->
+              <td fd-table-cell>
+                <div class="registro">
+                  <span class="registro-nombre">{{ c.creado?.nombre }}</span>
+                  <span class="registro-fecha">{{ c.creado?.fecha | date: 'dd/MM/yy, HH:mm' }}</span>
+                </div>
+              </td>
+
+              <!-- ACCIONES -->
+              <td
+                fd-table-cell
+                class="fd-table__cell--activable fd-table__cell--fit-content fd-table__cell--no-padding col-accion"
               >
-              </fd-pagination>
-            </td>
-          </tr>
-        </tfoot>
-      </table>
-    </fd-busy-indicator>
+                <i fd-table-icon glyph="slim-arrow-right" title="Ver ficha"></i>
+              </td>
+            </tr>
+
+            <tr fd-table-row *ngIf="!loading && contactosPaginados.length === 0">
+              <td fd-table-cell colspan="7" class="vacio">No se encontraron contactos.</td>
+            </tr>
+          </tbody>
+
+          <!-- FOOTER -->
+          <tfoot fd-table-footer>
+            <tr fd-table-row>
+              <td fd-table-cell colspan="100">
+                <fd-pagination
+                  *ngIf="totalItems > 0"
+                  ariaLabel="Paginación"
+                  [totalItems]="totalItems"
+                  [itemsPerPage]="pageSize"
+                  [currentPage]="page"
+                  (currentPageChange)="onPageChange($event)"
+                >
+                </fd-pagination>
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+      </fd-busy-indicator>
+    </div>
+
+    <ng-template #sinDato><span class="sin-dato">—</span></ng-template>
   </fd-dynamic-page-content>
 </fd-dynamic-page>

@@ -196,4 +196,12 @@ export class ContactosComponent implements OnInit {
   verFicha(contacto: Contacto) {
     this.router.navigate(['/contactos', contacto.id]);
   }
+
+  // 🎨 Presentación -- nombre visible (usado en el aria-label de la fila).
+  // Persona natural: nombres + apellidos; empresa: razón social.
+  nombreVisible(contacto: Contacto): string {
+    return contacto.tipoContacto === 'JURIDICA'
+      ? contacto.razonSocial ?? ''
+      : `${contacto.nombres ?? ''} ${contacto.apellidos ?? ''}`.trim();
+  }
 }

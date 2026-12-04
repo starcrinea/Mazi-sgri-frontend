@@ -1,4 +1,102 @@
 /* BusyIndicator container */
+fd-busy-indicator,
 .fd-busy-indicator__container {
+  display: block;
   width: 100%;
+}
+
+/* Tarjeta contenedora de la tabla */
+.contactos-card {
+  background: var(--sapList_Background, #fff);
+  border: 1px solid var(--sapList_BorderColor, #e5e5e5);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(10, 36, 99, 0.08);
+  overflow: hidden;
+}
+
+.contactos-table {
+  border: none;
+}
+
+/* Encabezado */
+.contactos-table thead th {
+  background: var(--sapList_HeaderBackground, #f5f6f7);
+  vertical-align: top;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.th-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sapContent_LabelColor, #556b82);
+  margin-bottom: 0.375rem;
+}
+
+.col-filtro {
+  min-width: 170px;
+}
+
+.col-accion {
+  width: 2.5rem;
+}
+
+/* Filas */
+.fila-contacto {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.fila-contacto:hover,
+.fila-contacto:focus-visible {
+  background: var(--sapList_Hover_Background, #eef4fb);
+  outline: none;
+}
+
+.fila-contacto:focus-visible {
+  box-shadow: inset 3px 0 0 var(--sapBrandColor, #0a6ed1);
+}
+
+.doc {
+  font-variant-numeric: tabular-nums;
+  color: var(--sapTextColor, #1d2d3e);
+}
+
+/* Nombre */
+.nombre {
+  font-weight: 600;
+  color: var(--sapTextColor, #1d2d3e);
+}
+
+.secundario {
+  color: var(--sapContent_LabelColor, #556b82);
+}
+
+.sin-dato {
+  color: var(--sapContent_LabelColor, #9aa5b1);
+}
+
+/* Registrado: nombre + fecha en dos líneas */
+.registro {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.registro-nombre {
+  font-size: 0.875rem;
+}
+
+.registro-fecha {
+  font-size: 0.75rem;
+  color: var(--sapContent_LabelColor, #556b82);
+}
+
+.vacio {
+  text-align: center;
+  padding: 2rem 0;
+  color: var(--sapContent_LabelColor, #556b82);
 }

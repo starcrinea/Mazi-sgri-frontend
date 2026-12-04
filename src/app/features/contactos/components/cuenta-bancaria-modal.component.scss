@@ -1,0 +1,54 @@
+/* Mismo criterio que direccion-modal.component.scss. */
+fd-busy-indicator,
+.fd-busy-indicator__container {
+  display: block;
+  width: 100%;
+}
+
+.sap-form {
+  display: block;
+  width: 100%;
+  min-width: 360px;
+}
+
+[fd-form-item] {
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+:host ::ng-deep fd-dialog-footer .fd-bar__right {
+  justify-content: center;
+}
+
+.hint-text {
+  display: block;
+  color: var(--sapContent_LabelColor, #6a6d70);
+  font-size: 0.8125rem;
+  margin-top: 0.25rem;
+}
+
+.field-error {
+  color: #b00020;
+  font-size: 0.8125rem;
+  margin-top: 0.25rem;
+  margin-bottom: 0;
+}
+
+.form-error {
+  color: #b00020;
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}

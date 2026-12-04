@@ -23,6 +23,12 @@ import {
   TrabajoDependiente,
   TrabajoDependienteInput,
 } from '../../features/contactos/interfaces/actividad.interface';
+import {
+  ContactoPatrimonialRespuesta,
+  PatrimonialNaturalInput,
+  PatrimonialJuridicaInput,
+} from '../../features/contactos/interfaces/patrimonial.interface';
+import { CuentaBancaria, CuentaBancariaInput } from '../../features/contactos/interfaces/cuenta-bancaria.interface';
 
 @Injectable({
   providedIn: 'root',
@@ -181,6 +187,45 @@ export class ContactosService {
 
   guardarActividadJuridica(contactoId: string, data: ActividadJuridicaInput) {
     return this.http.patch<ContactoActividadRespuesta>(`${this.api}/${contactoId}/actividad`, data);
+  }
+
+  // 💰 Fase Patrimoniales -- pestaña "Patrimoniales" de la Ficha Contacto.
+  // Mismo criterio que Actividad: el Backend decide la rama NATURAL/
+  // JURIDICA por el TipoContacto real; estos métodos solo envían el payload.
+  obtenerPatrimonial(contactoId: string) {
+    return this.http.get<ContactoPatrimonialRespuesta>(`${this.api}/${contactoId}/patrimonial`);
+  }
+
+  guardarPatrimonialNatural(contactoId: string, data: PatrimonialNaturalInput) {
+    return this.http.patch<ContactoPatrimonialRespuesta>(`${this.api}/${contactoId}/patrimonial`, data);
+  }
+
+  guardarPatrimonialJuridica(contactoId: string, data: PatrimonialJuridicaInput) {
+    return this.http.patch<ContactoPatrimonialRespuesta>(`${this.api}/${contactoId}/patrimonial`, data);
+  }
+
+  // 🏦 Fase Cuentas bancarias -- registros independientes (patrón
+  // Direcciones): cada cuenta se crea/edita/desactiva por separado. El
+  // listado devuelve número y CCI enmascarados; `obtenerCuentaBancaria`
+  // devuelve los valores completos para editar.
+  obtenerCuentasBancarias(contactoId: string) {
+    return this.http.get<CuentaBancaria[]>(`${this.api}/${contactoId}/cuentas-bancarias`);
+  }
+
+  obtenerCuentaBancaria(contactoId: string, cuentaId: string) {
+    return this.http.get<CuentaBancaria>(`${this.api}/${contactoId}/cuentas-bancarias/${cuentaId}`);
+  }
+
+  crearCuentaBancaria(contactoId: string, data: CuentaBancariaInput) {
+    return this.http.post<CuentaBancaria>(`${this.api}/${contactoId}/cuentas-bancarias`, data);
+  }
+
+  actualizarCuentaBancaria(contactoId: string, cuentaId: string, data: CuentaBancariaInput) {
+    return this.http.patch<CuentaBancaria>(`${this.api}/${contactoId}/cuentas-bancarias/${cuentaId}`, data);
+  }
+
+  desactivarCuentaBancaria(contactoId: string, cuentaId: string) {
+    return this.http.delete<void>(`${this.api}/${contactoId}/cuentas-bancarias/${cuentaId}`);
   }
 
   // 🔍 Buscador de "Empresa" para el modal "Trabajo dependiente" --

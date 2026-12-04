@@ -1,0 +1,80 @@
+<div class="cuentas-container">
+  <div class="cuentas-header">
+    <h3>Cuentas Bancarias</h3>
+
+    <button
+      fd-button
+      fdType="transparent"
+      class="icon-btn"
+      type="button"
+      title="Agregar cuenta bancaria"
+      (click)="agregarCuenta()"
+    >
+      <fd-icon glyph="add"></fd-icon>
+    </button>
+  </div>
+
+  <p class="form-error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <fd-busy-indicator [loading]="loading" [block]="true">
+    <table fd-table class="is-cozy full-width-table">
+      <thead fd-table-header>
+        <tr fd-table-row>
+          <th fd-table-cell>Moneda</th>
+          <th fd-table-cell>Banco</th>
+          <th fd-table-cell>Tipo</th>
+          <th fd-table-cell>Número</th>
+          <th fd-table-cell>CCI</th>
+          <th fd-table-cell>Principal</th>
+          <th fd-table-cell></th>
+        </tr>
+      </thead>
+
+      <tbody fd-table-body>
+        <tr fd-table-row *ngFor="let c of cuentas">
+          <td fd-table-cell>{{ etiquetaMoneda(c.moneda) }}</td>
+          <td fd-table-cell>{{ etiquetaBanco(c) }}</td>
+          <td fd-table-cell>{{ etiquetaTipoCuenta(c.tipoCuenta) }}</td>
+          <td fd-table-cell class="mono">{{ c.numeroCuenta }}</td>
+          <td fd-table-cell class="mono">{{ c.cci }}</td>
+          <td fd-table-cell>
+            <span *ngIf="c.esPrincipal" class="tag-principal">Principal</span>
+          </td>
+
+          <td
+            fd-table-cell
+            class="fd-table__cell--activable fd-table__cell--fit-content fd-table__cell--no-padding"
+          >
+            <div class="acciones-cell">
+              <button
+                fd-button
+                fdType="transparent"
+                class="icon-btn icon-btn--action"
+                type="button"
+                title="Editar cuenta bancaria"
+                (click)="editarCuenta(c)"
+              >
+                <fd-icon glyph="edit"></fd-icon>
+              </button>
+
+              <button
+                fd-button
+                fdType="transparent"
+                class="icon-btn icon-btn--action"
+                type="button"
+                title="Eliminar cuenta bancaria"
+                (click)="desactivarCuenta(c)"
+              >
+                <fd-icon glyph="delete"></fd-icon>
+              </button>
+            </div>
+          </td>
+        </tr>
+
+        <tr fd-table-row *ngIf="!loading && cuentas.length === 0">
+          <td fd-table-cell colspan="7">Este contacto aún no tiene cuentas bancarias registradas.</td>
+        </tr>
+      </tbody>
+    </table>
+  </fd-busy-indicator>
+</div>

@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { NavigationEnd, Router } from '@angular/router';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
 
 import { filter } from 'rxjs/operators';
 
@@ -17,7 +17,7 @@ import { ContactoModalComponent } from '../../features/contactos/components/cont
 @Component({
   selector: 'app-topbar',
   standalone: true,
-  imports: [CommonModule, AvatarModule, ButtonModule, IconModule, PopoverModule],
+  imports: [CommonModule, RouterLink, AvatarModule, ButtonModule, IconModule, PopoverModule],
   templateUrl: './topbar.component.html',
   styleUrls: ['./topbar.component.scss'],
 })

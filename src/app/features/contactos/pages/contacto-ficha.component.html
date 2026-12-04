@@ -276,12 +276,16 @@
 
     <!-- PATRIMONIALES -->
     <fd-tab title="Patrimoniales">
-      <div class="tab-container">PATRIMONIALES</div>
+      <div class="tab-content">
+        <app-contacto-patrimonial [contactoId]="contactoId"></app-contacto-patrimonial>
+      </div>
     </fd-tab>
 
     <!-- CUENTAS -->
     <fd-tab title="Cuentas bancarias">
-      <div class="tab-container">CUENTAS BANCARIAS</div>
+      <div class="tab-content">
+        <app-contacto-cuentas-bancarias [contactoId]="contactoId"></app-contacto-cuentas-bancarias>
+      </div>
     </fd-tab>
 
     <!-- REPRESENTANTES -- Fase Representantes: solo visible para

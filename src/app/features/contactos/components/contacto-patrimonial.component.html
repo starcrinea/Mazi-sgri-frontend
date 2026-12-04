@@ -1,0 +1,73 @@
+<div class="patrimonial-container">
+  <fd-busy-indicator [loading]="cargando" [block]="true">
+    <!-- Nada se muestra hasta que el Backend resolvió el TipoContacto real. -->
+    <ng-container *ngIf="tipoContacto">
+      <form class="sap-form">
+        <div class="hgrid">
+          <div fd-form-item>
+            <label fd-form-label>{{ etiquetaRango }} *</label>
+
+            <!-- NATURAL: ingresos mensuales netos -->
+            <fd-select
+              *ngIf="tipoContacto === 'NATURAL'"
+              [(ngModel)]="rangoIngresoMensual"
+              name="rangoIngresoMensual"
+              placeholder="Selecciona un rango"
+              [disabled]="guardando"
+            >
+              <fd-option *ngFor="let r of rangosIngreso" [value]="r.valor">{{ r.etiqueta }}</fd-option>
+            </fd-select>
+
+            <!-- JURIDICA: tamaño de empresa por ventas anuales -->
+            <fd-select
+              *ngIf="tipoContacto === 'JURIDICA'"
+              [(ngModel)]="tamanoEmpresa"
+              name="tamanoEmpresa"
+              placeholder="Selecciona el tamaño de empresa"
+              [disabled]="guardando"
+            >
+              <fd-option *ngFor="let t of tamanosEmpresa" [value]="t.valor">{{ t.etiqueta }}</fd-option>
+            </fd-select>
+
+            <p class="field-error" *ngIf="errorRango">❌ {{ errorRango }}</p>
+          </div>
+        </div>
+
+        <h3 class="section-title">Situación patrimonial</h3>
+
+        <table fd-table class="is-cozy full-width-table">
+          <tbody fd-table-body>
+            <tr fd-table-row *ngFor="let c of casillasVisibles">
+              <td fd-table-cell>
+                <fd-checkbox
+                  [(ngModel)]="casillas[c.clave]"
+                  [name]="c.clave"
+                  [label]="c.etiqueta"
+                  [disabled]="guardando"
+                ></fd-checkbox>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- FOOTER -->
+        <div fd-bar class="fd-bar--footer">
+          <div fd-bar-right class="footer-actions">
+            <span
+              *ngIf="mensaje"
+              [class.save-message--success]="mensaje.tipo === 'exito'"
+              [class.save-message--error]="mensaje.tipo === 'error'"
+              class="save-message"
+            >
+              {{ mensaje.texto }}
+            </span>
+
+            <button fd-button fdType="emphasized" type="button" [disabled]="guardando" (click)="guardar()">
+              {{ guardando ? 'Guardando...' : 'Guardar' }}
+            </button>
+          </div>
+        </div>
+      </form>
+    </ng-container>
+  </fd-busy-indicator>
+</div>

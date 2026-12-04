@@ -19,6 +19,8 @@ import { ContactoUpdate } from '../interfaces/contacto-update.interface';
 import { ContactoRepresentantesComponent } from '../components/contacto-representantes.component';
 import { ContactoDireccionesComponent } from '../components/contacto-direcciones.component';
 import { ContactoActividadComponent } from '../components/contacto-actividad.component';
+import { ContactoPatrimonialComponent } from '../components/contacto-patrimonial.component';
+import { ContactoCuentasBancariasComponent } from '../components/contacto-cuentas-bancarias.component';
 import { DialogService } from '@fundamental-ngx/core/dialog';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
@@ -50,6 +52,8 @@ import { ComponentWithPendingChanges } from '../../../core/guards/pending-change
     ContactoRepresentantesComponent,
     ContactoDireccionesComponent,
     ContactoActividadComponent,
+    ContactoPatrimonialComponent,
+    ContactoCuentasBancariasComponent,
   ],
 
   templateUrl: './contacto-ficha.component.html',

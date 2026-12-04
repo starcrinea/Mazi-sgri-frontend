@@ -1,0 +1,71 @@
+:host {
+  display: block;
+}
+
+.patrimonial-container {
+  display: block;
+  width: 100%;
+}
+
+.sap-form {
+  width: 100%;
+}
+
+.hgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 420px));
+  gap: 1rem;
+}
+
+[fd-form-item] {
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  margin: 1.5rem 0 0.75rem;
+  font-size: 1rem;
+  font-weight: normal;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--sapGroup_ContentBorderColor, #6a6d70);
+}
+
+.full-width-table {
+  width: 100%;
+}
+
+.field-error {
+  color: #b00020;
+  font-size: 0.8125rem;
+  margin-top: 0.25rem;
+  margin-bottom: 0;
+}
+
+/* FOOTER -- mismo criterio que contacto-actividad.component.scss */
+.fd-bar--footer {
+  margin-top: 2rem;
+  border-top: 1px solid var(--sapGroup_ContentBorderColor);
+}
+
+.footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.save-message {
+  font-size: 0.875rem;
+}
+
+.save-message--success {
+  color: var(--sapPositiveColor, #2b7d2b);
+}
+
+.save-message--error {
+  color: var(--sapNegativeColor, #b00);
+}
+
+@media (max-width: 768px) {
+  .hgrid {
+    grid-template-columns: 1fr;
+  }
+}
